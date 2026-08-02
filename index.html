@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Online - Komunitas CAS</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --card-bg: rgba(16, 20, 41, 0.75);
+      --primary-purple: #3b13af;
+      --accent-blue: #2962ff;
+      --neon-cyan: #00e5ff;
+      --neon-green: #00e676;
+      --text-color: #f0f4f8;
+      --text-muted: #a0aec0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(59, 19, 175, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.2) 0%, transparent 45%);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(7, 9, 19, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+      z-index: 1000;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-brand svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 6px 12px 6px 32px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 0.8rem;
+      outline: none;
+      width: 140px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      width: 180px;
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      fill: var(--neon-cyan);
+      pointer-events: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-cyan);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background-color: var(--neon-cyan);
+      border-radius: 2px;
+    }
+
+    /* PRELOADER */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .logo-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cas-logo-img {
+      width: 140px;
+      height: auto;
+      z-index: 2;
+      animation: pulse 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.4));
+    }
+
+    .spinner-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 3px solid transparent;
+      border-top-color: var(--neon-cyan);
+      border-bottom-color: var(--primary-purple);
+      border-radius: 50%;
+      animation: spin 1.4s linear infinite;
+    }
+
+    .loading-text {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: blink 1.5s infinite;
+      text-align: center;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      margin-top: 80px;
+      padding: 20px;
+      width: 100%;
+      max-width: 750px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 229, 255, 0.08);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    /* STATS COUNTER GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* BENEFIT GRID */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-3px);
+    }
+
+    .benefit-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .benefit-card h4 {
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .benefit-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .form-group input, 
+    .form-group select, 
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus, 
+    .form-group textarea:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .form-group select option {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-purple), var(--accent-blue));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(41, 98, 255, 0.4);
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* TABLE MEMBER */
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .table-search {
+      width: 100%;
+      max-width: 220px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .member-table-wrapper {
+      overflow-x: auto;
+    }
+
+    .member-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .member-table th {
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--neon-cyan);
+      padding: 10px;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .member-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-color);
+    }
+
+    .badge-interest {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(41, 98, 255, 0.3);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      font-size: 0.72rem;
+      color: #fff;
+    }
+
+    .badge-verified {
+      display: inline-block;
+      padding: 2px 6px;
+      background: rgba(0, 230, 118, 0.2);
+      border: 1px solid var(--neon-green);
+      border-radius: 4px;
+      font-size: 0.65rem;
+      color: var(--neon-green);
+      margin-left: 5px;
+    }
+
+    .date-text {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* FAQ ACCORDION */
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      padding: 12px 15px;
+      text-align: left;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      padding: 0 15px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 150px;
+      padding: 12px 15px;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s;
+    }
+
+    /* TOAST NOTIFICATION */
+    #toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: var(--neon-green);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      border-radius: 10px;
+      padding: 12px 20px;
+      position: fixed;
+      z-index: 10000;
+      bottom: 30px;
+      right: 30px;
+      box-shadow: 0 5px 20px rgba(0, 230, 118, 0.4);
+      opacity: 0;
+      transition: opacity 0.5s, bottom 0.5s;
+    }
+
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 40px;
+    }
+
+    .tiktok-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin: 20px 0 30px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .highlight {
+      border: 2px solid var(--neon-cyan) !important;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      
+      .nav-links {
+        position: absolute;
+        top: 55px;
+        right: -100%;
+        width: 180px;
+        background: rgba(11, 13, 25, 0.95);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(0, 229, 255, 0.2);
+        border-radius: 12px;
+        flex-direction: column;
+        padding: 15px;
+        gap: 12px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.active {
+        right: 15px;
+      }
+
+      #toast {
+        right: 50%;
+        transform: translateX(50%);
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="logo-container">
+      <div class="spinner-ring"></div>
+      <svg class="cas-logo-img" viewBox="0 0 500 500" fill="none">
+        <path d="M 197 147 L 335 88 L 298 171 L 235 208 L 288 238 L 311 297 L 236 349 L 221 408 L 176 349 L 221 297 L 184 275 Z" fill="#2D0A94"/>
+        <path d="M 180 162 L 318 103 L 281 186 L 218 223 L 271 253 L 294 312 L 219 364 L 204 423 L 159 364 L 204 312 L 167 290 Z" fill="#2050E0"/>
+        <path d="M 163 177 L 301 118 L 264 201 L 201 238 L 254 268 L 277 327 L 202 379 L 187 438 L 142 379 L 187 327 L 150 305 Z" fill="#00D4FF"/>
+        <path d="M 201 201 L 238 179 L 238 275 L 201 253 Z" fill="#000000"/>
+        <path d="M 238 179 L 275 157 L 275 305 L 238 283 Z" fill="#000000"/>
+        <path d="M 254 238 L 298 186 L 298 216 L 277 268 L 298 253 L 298 283 L 254 312 Z" fill="#000000"/>
+        <text x="250" y="470" text-anchor="middle" fill="#FFFFFF" font-family="'Poppins', sans-serif" font-size="22" font-weight="700">Creator Astronomy &amp; Science</text>
+        <text x="250" y="495" text-anchor="middle" fill="#A0AEC0" font-family="'Poppins', sans-serif" font-size="16" font-weight="400">&copy;2025-2026</text>
+      </svg>
+    </div>
+    <div class="loading-text">Memuat Sistem CAS...</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#beranda" class="nav-brand">
+      <svg viewBox="0 0 500 500" fill="none">
+        <path d="M 197 147 L 335 88 L 298 171 L 235 208 L 288 238 L 311 297 L 236 349 L 221 408 L 176 349 L 221 297 L 184 275 Z" fill="#2D0A94"/>
+        <path d="M 180 162 L 318 103 L 281 186 L 218 223 L 271 253 L 294 312 L 219 364 L 204 423 L 159 364 L 204 312 L 167 290 Z" fill="#2050E0"/>
+        <path d="M 163 177 L 301 118 L 264 201 L 201 238 L 254 268 L 277 327 L 202 379 L 187 438 L 142 379 L 187 327 L 150 305 Z" fill="#00D4FF"/>
+        <path d="M 201 201 L 238 179 L 238 275 L 201 253 Z" fill="#000000"/>
+        <path d="M 238 179 L 275 157 L 275 305 L 238 283 Z" fill="#000000"/>
+        <path d="M 254 238 L 298 186 L 298 216 L 277 268 L 298 253 L 298 283 L 254 312 Z" fill="#000000"/>
+      </svg>
+      CAS
+    </a>
+
+    <!-- SEARCH WEB -->
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari di web...">
+    </div>
+
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#benefit">Benefit</a></li>
+        <li><a href="#member">Member</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#pendaftaran">Daftar</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- BERANDA -->
+    <section id="beranda" class="container search-item">
+      <h2 class="section-title">Creator Astronomy & Science</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+        Wadah resmi berkumpulnya para kreator konten, pecinta astronomi, dan sains antariksa di Indonesia.
+      </p>
+
+      <!-- STATS COUNTER -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalMemberCount">...</div>
+          <div class="stat-label">Total Member Registered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="topInterestText">-</div>
+          <div class="stat-label">Minat Terfavorit</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER / FOUNDER -->
+    <section id="owner" class="container search-item">
+      <h2 class="section-title">Founder & TikTok Owner</h2>
+      <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+        Komunitas CAS didirikan oleh kreator edukasi sains. Hubungi & ikuti TikTok resmi kami:
+      </p>
+      <a href="https://www.tiktok.com/@dkz.x290" target="_blank" class="tiktok-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.68a6.34 6.34 0 0 0 6.27 6.28A6.33 6.33 0 0 0 17.6 15.7V8.58a8.31 8.31 0 0 0 4.39 1.25V6.38a4.93 4.93 0 0 1-2.4-.07z"/>
+        </svg>
+        @dkz.x290
+      </a>
+    </section>
+
+    <!-- BENEFIT SECTION -->
+    <section id="benefit" class="container search-item">
+      <h2 class="section-title">Keuntungan Bergabung</h2>
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🌌</div>
+          <h4>Jaringan Komunitas</h4>
+          <p>Koneksi langsung dengan sesama pengamat langit & konten kreator sains.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📷</div>
+          <h4>Sharing Astrofotografi</h4>
+          <p>Diskusi dan tips seputar memotret objek langit malam & edit foto celestial.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🚀</div>
+          <h4>Akses Event & Diskusi</h4>
+          <p>Update informasi event gerhana, fenomena langit, hingga riset antariksa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER DATABASE -->
+    <section id="member" class="container search-item">
+      <h2 class="section-title">Daftar Member Terdaftar</h2>
+      
+      <div class="table-tools">
+        <p style="color: var(--text-muted); font-size: 0.78rem;">Anggota terverifikasi:</p>
+        <input type="text" id="memberTableSearch" class="table-search" placeholder="Cari nama/minat member...">
+      </div>
+
+      <div class="member-table-wrapper">
+        <table class="member-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama Member</th>
+              <th>Minat Utama</th>
+              <th>Tgl Masuk</th>
+            </tr>
+          </thead>
+          <tbody id="memberTableBody">
+            <tr>
+              <td colspan="4" style="text-align: center; color: var(--text-muted);">Memuat data member...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="container search-item">
+      <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Apakah pendaftaran komunitas CAS gratis?</span>
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          Ya, 100% gratis! Komunitas CAS terbuka bagi siapa saja yang ingin belajar dan berkarya di bidang sains dan astronomi.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Apa yang terjadi setelah saya menekan 'Daftar'?</span>
+ 
